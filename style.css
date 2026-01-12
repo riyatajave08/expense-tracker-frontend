@@ -1,0 +1,276 @@
+/* =========================
+   Global Reset & Base
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #f4f6f8, #eef2f6);
+  color: #2c3e50;
+  min-height: 100vh;
+}
+
+/* =========================
+   Container
+========================= */
+.container {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+/* =========================
+   Header
+========================= */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+header p {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: #6c757d;
+}
+
+/* =========================
+   Summary Cards
+========================= */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6c757d;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+/* Card Accents */
+.income p {
+  color: #2ecc71;
+}
+
+.expense p {
+  color: #e74c3c;
+}
+
+.balance p {
+  color: #3498db;
+}
+
+/* Negative Balance State */
+.balance.negative {
+  background: #fff5f5;
+  border: 1px solid #f1c1c1;
+}
+
+.balance.negative p {
+  color: #e74c3c;
+}
+
+/* =========================
+   Form Section
+========================= */
+.form-section {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+  margin-bottom: 40px;
+}
+
+.form-section h2 {
+  font-size: 1.3rem;
+  margin-bottom: 25px;
+}
+
+#transaction-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+#transaction-form input,
+#transaction-form select {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #dcdfe4;
+  font-size: 0.9rem;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+#transaction-form input:focus,
+#transaction-form select:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+/* Button */
+#transaction-form button {
+  padding: 14px;
+  background: #3498db;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.25s ease;
+}
+
+#transaction-form button:hover {
+  background: #2980b9;
+  transform: translateY(-1px);
+}
+
+#transaction-form button:active {
+  transform: scale(0.98);
+}
+
+/* =========================
+   Warning Text
+========================= */
+#warning {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: #e74c3c;
+  animation: fadeIn 0.3s ease;
+}
+
+/* =========================
+   Transactions Section
+========================= */
+.transactions {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+  margin-bottom: 40px;
+}
+
+.transactions h2 {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+
+#transaction-list {
+  list-style: none;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 10px;
+  border-bottom: 1px solid #f1f3f5;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+}
+
+.transaction-item:hover {
+  background: #f8f9fb;
+}
+
+.transaction-item.income {
+  border-left: 4px solid #2ecc71;
+  padding-left: 12px;
+}
+
+.transaction-item.expense {
+  border-left: 4px solid #e74c3c;
+  padding-left: 12px;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.delete-btn:hover {
+  transform: scale(1.2);
+}
+
+/* =========================
+   Chart Section
+========================= */
+.chart-section {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+.chart-section h2 {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+
+canvas {
+  max-width: 100%;
+}
+
+/* =========================
+   Animations
+========================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .card p {
+    font-size: 1.5rem;
+  }
+}

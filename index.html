@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header>
+        <h1>Expense Tracker</h1>
+        <p>Track your income and expenses efficiently</p>
+      </header>
+
+      <!-- Summary Cards -->
+      <section class="summary">
+        <div class="card income">
+          <h3>Total Income</h3>
+          <p id="total-income">₹0</p>
+        </div>
+
+        <div class="card expense">
+          <h3>Total Expense</h3>
+          <p id="total-expense">₹0</p>
+        </div>
+
+        <div class="card balance">
+          <h3>Balance</h3>
+          <p id="balance">₹0</p>
+        </div>
+      </section>
+
+      <!-- Add Transaction Form -->
+      <section class="form-section">
+        <h2>Add Transaction</h2>
+
+        <form id="transaction-form">
+          <input
+            type="number"
+            id="amount"
+            placeholder="Enter amount"
+            required
+          />
+
+          <select id="category" required>
+            <option value="">Select Category</option>
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Rent">Rent</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <select id="type" required>
+            <option value="">Select Type</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+
+          <button type="submit">Add Transaction</button>
+        </form>
+        <p id="warning" style="display: none; color: #e74c3c; margin-top: 10px">
+          ⚠ You are over budget. Add income to continue.
+        </p>
+      </section>
+
+      <!-- Transaction List -->
+      <section class="transactions">
+        <h2>Transaction History</h2>
+        <ul id="transaction-list">
+          <!-- Transactions will be added dynamically -->
+        </ul>
+      </section>
+
+      <!-- Chart Section -->
+      <section class="chart-section">
+        <h2>Expense Breakdown</h2>
+        <canvas id="expenseChart"></canvas>
+      </section>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
